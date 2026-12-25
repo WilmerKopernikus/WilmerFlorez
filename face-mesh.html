@@ -17,7 +17,7 @@
       display: block;
     }
 
-    canvas:fullscreen {
+    html:fullscreen {
       cursor: none;
     }
 
@@ -106,14 +106,27 @@
     function enterFullscreen() {
       const canvas = document.querySelector('canvas.p5Canvas');
       if (canvas && document.fullscreenEnabled && !document.fullscreenElement) {
-        canvas.requestFullscreen().catch(console.error);
+        document.documentElement.requestFullscreen().catch(console.error);
       }
     }
 
     window.addEventListener('keydown', event => {
-      if (event.code !== 'Space') return;
-      event.preventDefault();
-      if (!event.repeat) enterFullscreen();
+
+      // Pantalla completa con Espacio
+      if (event.code === 'Space') {
+        event.preventDefault();
+
+        if (!event.repeat) {
+          enterFullscreen();
+        }
+      }
+
+      // Mostrar u ocultar el panel con H
+      if (event.code === 'KeyH' && !event.repeat) {
+        const panel = document.getElementById('expression-panel');
+        panel.hidden = !panel.hidden;
+      }
+
     });
 
     document.addEventListener('click', enterFullscreen);
