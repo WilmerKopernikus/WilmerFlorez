@@ -161,15 +161,3 @@ function draw() {
     pop();
   }
 }
-// Activar pantalla completa con la barra espaciadora
-function keyPressed() {
-  if (keyCode === 32) {
-    fullscreen(true);
-    return false;
-  }
-}
-
-// Ajustar el canvas al tamaño de la pantalla
-function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
-}
