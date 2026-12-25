@@ -20,12 +20,83 @@
     canvas:fullscreen {
       cursor: none;
     }
+
+    #expression-panel {
+      position: fixed;
+      top: 50%;
+      right: 30px;
+      transform: translateY(-50%);
+      width: 250px;
+      padding: 24px;
+
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+
+      color: white;
+      font-family: monospace;
+      font-size: 12px;
+
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+
+      z-index: 100;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+
+    #expression-panel h2 {
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin: 0 0 24px;
+    }
+
+    .expression-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .expression-bar {
+      height: 3px;
+      background: #333;
+      margin-bottom: 18px;
+    }
+
+    .expression-fill {
+      height: 100%;
+      width: 0%;
+      background: #00ff99;
+      transition: width 0.1s linear;
+    }
+
+    #expression-panel hr {
+      border: none;
+      border-top: 1px solid #444;
+      margin: 20px 0;
+    }
+
+    .state-true {
+      color: #00ff99;
+    }
+
+    .state-false {
+      color: #888;
+    }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
   <script defer src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
   <script defer src="scripts/face-mesh.js"></script>
 </head>
 <body>
+  <aside id="expression-panel">
+  <h2>EXPRESSION ANALYSIS</h2>
+
+  <div id="expression-values"></div>
+
+  <hr>
+
+  <div id="expression-states"></div>
+</aside>
   <main></main>
   <script>
     function windowResized() {
@@ -47,5 +118,9 @@
 
     document.addEventListener('click', enterFullscreen);
   </script>
+  <script
+  type="module"
+  src="scripts/expression-analysis.js">
+</script>
 </body>
 </html>
