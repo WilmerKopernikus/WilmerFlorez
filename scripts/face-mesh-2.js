@@ -70,17 +70,6 @@ function setup() {
   canvas.style('z-index', '-1');
   canvas.style('position', 'fixed');
 
-  // Pantalla completa exclusivamente para el canvas
-  window.addEventListener('keydown', function(event) {
-    if (event.code === 'Space') {
-      event.preventDefault();
-
-      if (!document.fullscreenElement && !event.repeat) {
-        canvas.elt.requestFullscreen().catch(console.error);
-      }
-    }
-  }, true);
-
   video = createCapture(VIDEO, { flipped: true });
   video.hide();
 
@@ -172,6 +161,15 @@ function draw() {
     pop();
   }
 }
+// Activar pantalla completa con la barra espaciadora
+function keyPressed() {
+  if (keyCode === 32) {
+    fullscreen(true);
+    return false;
+  }
+}
+
+// Ajustar el canvas al tamaño de la pantalla
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
