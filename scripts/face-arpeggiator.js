@@ -12,6 +12,7 @@ let arpDelay;
 let arpReverb;
 let arpMaster;
 let arpLoop;
+let arpDistortion;
 
 let arpStep = 0;
 let arpDirection = 1;
@@ -73,19 +74,25 @@ async function initializeArpeggiator() {
       wet: 0.20
     }).connect(arpReverb);
 
+    // Distorsión
+    arpDistortion = new Tone.Distortion({
+      distortion: 0.8,
+      wet: 0
+    }).connect(arpDelay);
+
     // Filtro de frecuencias
     arpFilter = new Tone.Filter({
       type: "lowpass",
       frequency: 800,
       rolloff: -24,
       Q: 2
-    }).connect(arpDelay);
+    }).connect(arpDistortion);
 
     // Sintetizador
     arpSynth = new Tone.Synth({
 
       oscillator: {
-        type: "triangle"
+        type: "sawtooth"
       },
 
       envelope: {
@@ -224,6 +231,14 @@ function updateFaceArpeggiator(scores) {
 
   arpFilter.frequency.rampTo(cutoff, 0.1);
   arpFilter.Q.rampTo(resonance, 0.1);
+
+  // ==========================================
+  // MOUTH → DISTORTION
+  // ==========================================
+
+  const distortionWet = Math.min(0.8, mouth * 1.5);
+
+  arpDistortion.wet.rampTo(distortionWet, 0.1);
 
 
   // ==========================================
