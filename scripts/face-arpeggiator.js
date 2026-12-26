@@ -65,13 +65,19 @@ async function initializeArpeggiator() {
       wet: 0.20
     }).connect(arpReverb);
 
+    // Distorsión
+    arpDistortion = new Tone.Distortion({
+      distortion: 0.8,
+      wet: 0
+    }).connect(arpDelay);
+
     // Filtro de frecuencias
     arpFilter = new Tone.Filter({
       type: "lowpass",
       frequency: 800,
       rolloff: -24,
       Q: 10
-    }).connect(arpDelay);
+    }).connect(arpDistortion);
 
     // Sintetizador
     arpSynth = new Tone.Synth({
@@ -140,7 +146,7 @@ function createArpeggiator() {
     // Reproducir nota
     arpSynth.triggerAttackRelease(
       note,
-      "16n",
+      "32n",
       time,
       0.7
     );
@@ -157,7 +163,7 @@ function createArpeggiator() {
       arpStep = arpNotes.length - 1;
     }
 
-  }, "8n");
+  }, "16n");
 
   arpLoop.start(0);
 }
@@ -274,9 +280,23 @@ if (eyebrow < 0.10) {
   // CHEEKS → DELAY
   // ==========================================
 
-  const echo = 0.10 + cheek * 0.50;
+  arpDelay.wet.rampTo(cheek * 0.9, 0.1);
 
-  arpDelay.wet.rampTo(echo, 0.3);
+  arpDelay.feedback.rampTo(
+    0.1 + cheek * 0.85,
+    0.1
+  );
+
+  // ==========================================
+  // FROWN → DISTORTION
+  // ==========================================
+
+  const frown = scores.mouthFrownLeft ?? 0;
+
+  arpDistortion.wet.rampTo(
+    Math.min(1, frown * 3),
+    0.05
+  );
 
 }
 // ============================================
