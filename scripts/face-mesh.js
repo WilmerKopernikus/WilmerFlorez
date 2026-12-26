@@ -179,7 +179,21 @@ function drawCoordinateBackground(face) {
   textAlign(LEFT, TOP);
   noStroke();
 
-  fill(255, 180);
+  // Adapt text color to background brightness
+  if (Array.isArray(currentColor)) {
+
+    const [r, g, b] = currentColor;
+
+    const luminance =
+      r * 0.299 + g * 0.587 + b * 0.114;
+
+    fill(luminance > 128 ? 0 : 255, 180);
+
+  } else {
+
+    fill(255, 180);
+
+  }
 
   const columnWidth = 250;
   const rowHeight = 16;
