@@ -210,12 +210,16 @@ function updateFaceArpeggiator(scores) {
 
 
   // ==========================================
-  // SMILE → FILTER
+  // SMILE + MOUTH → FILTER
   // ==========================================
 
-  const cutoff = 300 + smile * 5700;
+  const filterControl = Math.max(smile, mouth);
 
-  arpFilter.frequency.rampTo(cutoff, 0.2);
+  const cutoff = 400 * Math.pow(20, filterControl);
+  const resonance = 2 + filterControl * 10;
+
+  arpFilter.frequency.rampTo(cutoff, 0.1);
+  arpFilter.Q.rampTo(resonance, 0.1);
 
 
   // ==========================================
