@@ -127,9 +127,6 @@ function createArpeggiator() {
       return;
     }
 
-    // Silencio si ambos ojos están cerrados
-    if (arpEyesClosed) return;
-
     // Silencio manual
     if (arpMuted) return;
 
