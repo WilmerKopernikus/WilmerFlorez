@@ -37,6 +37,20 @@ const expressions = [
   "mouthFrownLeft",
   "cheekPuff"
 ];
+const labelsDE = {
+  jawOpen: "Kieferöffnung",
+  mouthSmileLeft: "Lächeln links",
+  mouthSmileRight: "Lächeln rechts",
+  eyeBlinkLeft: "Blinzeln links",
+  eyeBlinkRight: "Blinzeln rechts",
+  browInnerUp: "Innere Brauenhebung",
+  mouthFrownLeft: "Mundwinkel links unten",
+  cheekPuff: "Wangen aufblasen",
+
+  mouthOpen: "Mund geöffnet",
+  smiling: "Lächeln",
+  eyesClosed: "Augen geschlossen"
+};
 const valuesContainer =
   document.getElementById("expression-values");
 
@@ -47,8 +61,8 @@ expressions.forEach(name => {
 
   valuesContainer.insertAdjacentHTML("beforeend", `
     <div class="expression-row">
-      <span>${name}</span>
-      <span id="value-${name}">0.000</span>
+      <span>${labelsDE[name] ?? name}</span>
+      <span id="value-${name}">0,000</span>
     </div>
 
     <div class="expression-bar">
@@ -74,7 +88,7 @@ function updateExpressionPanel(categories) {
 
     document.getElementById(
       `value-${name}`
-    ).textContent = value.toFixed(3);
+    ).textContent = value.toFixed(3).replace(".", ",");
 
     document.getElementById(
       `bar-${name}`
@@ -108,13 +122,13 @@ function updateStates(scores) {
 
       <div class="expression-row">
 
-        <span>${name}</span>
+        <span>${labelsDE[name] ?? name}</span>
 
         <span class="${value
           ? 'state-true'
           : 'state-false'}">
 
-          ${value ? 'TRUE' : 'FALSE'}
+          ${value ? 'JA' : 'NEIN'}
 
         </span>
 
@@ -159,7 +173,7 @@ async function startAnalysis() {
         updateExpressionPanel([]);
 
         statesContainer.textContent =
-          "NO FACE DETECTED";
+          "KEIN GESICHT ERKANNT";
       }
     }
 
