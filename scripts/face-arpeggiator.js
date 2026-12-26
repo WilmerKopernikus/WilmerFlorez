@@ -24,18 +24,22 @@ let arpLastDetection = 0;
 // Escala pentatónica menor de Do
 
 const arpNotes = [
-  "C3",
-  "C3",
   "F3",
   "F3",
-  "Eb3",
-  "Eb3",
-  "Bb3",
-  "Bb3",
   "G3",
   "G3",
+  "Ab3",
+  "Ab3",
+  "Bb3",
+  "Bb3",
   "C4",
-  "C4"
+  "C4",
+  "Db4",
+  "Db4",
+  "Eb4",
+  "Eb4",
+  "F4",
+  "F4"
 ];
 // ============================================
 // INITIALIZE AUDIO
@@ -215,8 +219,8 @@ function updateFaceArpeggiator(scores) {
 
   const filterControl = Math.max(smile, mouth);
 
-  const cutoff = 400 * Math.pow(16500 / 400, filterControl);
-  const resonance = 2 + filterControl * (12 - 2);
+  const cutoff = 400 * Math.pow(17500 / 400, filterControl);
+  const resonance = 2 + filterControl * (14 - 2);
 
   arpFilter.frequency.rampTo(cutoff, 0.1);
   arpFilter.Q.rampTo(resonance, 0.1);
