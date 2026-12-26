@@ -21,6 +21,8 @@ let arpFaceDetected = false;
 let arpEyesClosed = false;
 let arpLastDetection = 0;
 
+let arpDistortion;
+
 // Escala pentatónica menor de Do
 
 const arpNotes = [
@@ -68,14 +70,14 @@ async function initializeArpeggiator() {
       type: "lowpass",
       frequency: 800,
       rolloff: -24,
-      Q: 2
+      Q: 10
     }).connect(arpDelay);
 
     // Sintetizador
     arpSynth = new Tone.Synth({
 
       oscillator: {
-        type: "triangle"
+        type: "sawtooth"
       },
 
       envelope: {
@@ -201,37 +203,45 @@ function updateFaceArpeggiator(scores) {
   // MOUTH → BPM
   // ==========================================
 
-  const bpm = 70 + mouth * 150;
+  const bpm = 40 + Math.pow(mouth, 2) * 460;
 
-  Tone.Transport.bpm.rampTo(bpm, 0.3);
+  Tone.Transport.bpm.rampTo(bpm, 0.08);
 
 
   // ==========================================
   // SMILE → FILTER
   // ==========================================
 
-  const cutoff = 300 + smile * 5700;
+  const cutoff = 80 * Math.pow(200, smile);
 
-  arpFilter.frequency.rampTo(cutoff, 0.2);
+  arpFilter.frequency.rampTo(cutoff, 0.05);
 
 
   // ==========================================
   // EYEBROWS → OCTAVE
   // ==========================================
 
-  if (eyebrow < 0.25) {
+if (eyebrow < 0.10) {
 
-    arpOctave = 0;
+  arpOctave = -2;
 
-  } else if (eyebrow < 0.60) {
+} else if (eyebrow < 0.20) {
 
-    arpOctave = 1;
+  arpOctave = -1;
 
-  } else {
+} else if (eyebrow < 0.35) {
 
-    arpOctave = 2;
+  arpOctave = 0;
 
-  }
+} else if (eyebrow < 0.50) {
+
+  arpOctave = 1;
+
+} else {
+
+  arpOctave = 2;
+
+}
 
 
   // ==========================================
