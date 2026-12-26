@@ -227,27 +227,13 @@ function updateFaceArpeggiator(scores) {
   // EYEBROWS → OCTAVE
   // ==========================================
 
-if (eyebrow < 0.10) {
-
-  arpOctave = -2;
-
-} else if (eyebrow < 0.20) {
-
-  arpOctave = -1;
-
-} else if (eyebrow < 0.35) {
-
-  arpOctave = 0;
-
-} else if (eyebrow < 0.50) {
-
-  arpOctave = 1;
-
-} else {
-
-  arpOctave = 2;
-
-}
+  if (eyebrow < 0.15) {
+    arpOctave = 0;
+  } else if (eyebrow < 0.35) {
+    arpOctave = 1;
+  } else {
+    arpOctave = 2;
+  }
 
 
   // ==========================================
