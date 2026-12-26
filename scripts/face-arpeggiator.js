@@ -13,6 +13,10 @@ let arpReverb;
 let arpMaster;
 let arpLoop;
 let arpDistortion;
+let kickSynth;
+let kickLoop;
+
+const kickBpm = 130;
 
 let arpStep = 0;
 let arpDirection = 1;
@@ -79,6 +83,27 @@ async function initializeArpeggiator() {
     // Volumen general
     arpMaster = new Tone.Volume(-16).toDestination();
 
+    // Techno kick drum
+kickSynth = new Tone.MembraneSynth({
+
+  pitchDecay: 0.05,
+  octaves: 6,
+
+  oscillator: {
+    type: "sine"
+  },
+
+  envelope: {
+    attack: 0.001,
+    decay: 0.3,
+    sustain: 0,
+    release: 0.15
+  }
+
+}).connect(arpMaster);
+
+kickSynth.volume.value = -6;
+
     // Reverberación espacial
     arpReverb = new Tone.Reverb({
       decay: 4,
@@ -129,6 +154,7 @@ async function initializeArpeggiator() {
 
     // Crear el arpegiador
     createArpeggiator();
+    createKick();
 
     Tone.Transport.start();
 
@@ -197,6 +223,33 @@ function createArpeggiator() {
   }, "8n");
 
   arpLoop.start(0);
+}
+
+// ============================================
+// KICK DRUM SEQUENCER
+// ============================================
+
+function createKick() {
+
+  kickLoop = new Tone.Loop((time) => {
+
+    if (!arpFaceDetected) return;
+
+    if (performance.now() - arpLastDetection > 500) return;
+
+    if (arpMuted) return;
+
+    kickSynth.triggerAttackRelease(
+      "C1",
+      0.15,
+      time,
+      0.9
+    );
+
+  }, 60 / kickBpm);
+
+  kickLoop.start(0);
+
 }
 // ============================================
 // FACE DATA TO MUSIC
