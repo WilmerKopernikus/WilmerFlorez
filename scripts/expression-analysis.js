@@ -96,36 +96,45 @@ function updateExpressionPanel(categories) {
 
   });
 
-window.updateFaceArpeggiator?.(scores);
-}
-function updateExpressionPanel(categories) {
-
-  const scores = {};
-
-  categories.forEach(category => {
-    scores[category.categoryName] = category.score;
-  });
-
-  expressions.forEach(name => {
-
-    const value = scores[name] ?? 0;
-
-    document.getElementById(
-      `value-${name}`
-    ).textContent = value.toFixed(3);
-
-    document.getElementById(
-      `bar-${name}`
-    ).style.width = `${value * 100}%`;
-
-  });
-
-  // Actualizar indicadores visuales
   updateStates(scores);
+}
+function updateStates(scores) {
 
-  // Actualizar arpegiador facial
-  window.updateFaceArpeggiator?.(scores);
+  const mouthOpen =
+    scores.jawOpen > 0.20;
 
+  const smiling =
+    (scores.mouthSmileLeft +
+     scores.mouthSmileRight) / 2 > 0.50;
+
+  const eyesClosed =
+    scores.eyeBlinkLeft > 0.60 &&
+    scores.eyeBlinkRight > 0.60;
+
+  const states = {
+    mouthOpen,
+    smiling,
+    eyesClosed
+  };
+
+  statesContainer.innerHTML =
+    Object.entries(states).map(([name, value]) => `
+
+      <div class="expression-row">
+
+        <span>${labelsDE[name] ?? name}</span>
+
+        <span class="${value
+          ? 'state-true'
+          : 'state-false'}">
+
+          ${value ? 'JA' : 'NEIN'}
+
+        </span>
+
+      </div>
+
+    `).join("");
 }
 let lastVideoTime = -1;
 let lastAnalysisTime = 0;
