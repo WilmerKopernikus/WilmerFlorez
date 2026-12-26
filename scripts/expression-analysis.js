@@ -96,45 +96,36 @@ function updateExpressionPanel(categories) {
 
   });
 
-  updateStates(scores);
+window.updateFaceArpeggiator?.(scores);
 }
-function updateStates(scores) {
+function updateExpressionPanel(categories) {
 
-  const mouthOpen =
-    scores.jawOpen > 0.20;
+  const scores = {};
 
-  const smiling =
-    (scores.mouthSmileLeft +
-     scores.mouthSmileRight) / 2 > 0.50;
+  categories.forEach(category => {
+    scores[category.categoryName] = category.score;
+  });
 
-  const eyesClosed =
-    scores.eyeBlinkLeft > 0.60 &&
-    scores.eyeBlinkRight > 0.60;
+  expressions.forEach(name => {
 
-  const states = {
-    mouthOpen,
-    smiling,
-    eyesClosed
-  };
+    const value = scores[name] ?? 0;
 
-  statesContainer.innerHTML =
-    Object.entries(states).map(([name, value]) => `
+    document.getElementById(
+      `value-${name}`
+    ).textContent = value.toFixed(3);
 
-      <div class="expression-row">
+    document.getElementById(
+      `bar-${name}`
+    ).style.width = `${value * 100}%`;
 
-        <span>${labelsDE[name] ?? name}</span>
+  });
 
-        <span class="${value
-          ? 'state-true'
-          : 'state-false'}">
+  // Actualizar indicadores visuales
+  updateStates(scores);
 
-          ${value ? 'JA' : 'NEIN'}
+  // Actualizar arpegiador facial
+  window.updateFaceArpeggiator?.(scores);
 
-        </span>
-
-      </div>
-
-    `).join("");
 }
 let lastVideoTime = -1;
 let lastAnalysisTime = 0;
