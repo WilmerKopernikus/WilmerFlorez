@@ -215,7 +215,7 @@ function updateFaceArpeggiator(scores) {
   // MOUTH → BPM
   // ==========================================
 
-  const bpm = 100 + mouth * 300;
+  const bpm = 100 + mouth * 400;
 
   Tone.Transport.bpm.rampTo(bpm, 0.3);
 
