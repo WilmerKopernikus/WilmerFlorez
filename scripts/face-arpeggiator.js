@@ -279,7 +279,7 @@ document.addEventListener("click", () => {
 
   initializeArpeggiator().catch(console.error);
 
-});
+}, { capture: true });
 
 
 // Activar mediante barra espaciadora
@@ -308,4 +308,4 @@ window.addEventListener("keydown", event => {
 
   }
 
-});
+}, { capture: true });

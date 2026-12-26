@@ -97,6 +97,12 @@ function updateExpressionPanel(categories) {
   });
 
   updateStates(scores);
+
+  try {
+    window.updateFaceArpeggiator?.(scores);
+  } catch (error) {
+    console.error("Face Arpeggiator:", error);
+  }
 }
 function updateStates(scores) {
 
