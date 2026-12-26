@@ -25,22 +25,25 @@ let arpLastDetection = 0;
 // Escala pentatónica menor de Do
 
 const arpNotes = [
-  "F3",
-  "F3",
-  "G3",
-  "G3",
+  "F2",
+  "C3",
   "Ab3",
+  "C3",
+
+  "F3",
+  "C3",
+  "Eb3",
+  "Ab2",
+
+  "F2",
+  "C3",
+  "Db4",
+  "C3",
+
   "Ab3",
-  "Bb3",
-  "Bb3",
-  "C4",
-  "C4",
-  "Db4",
-  "Db4",
-  "Eb4",
-  "Eb4",
-  "F4",
-  "F4"
+  "Eb3",
+  "G3",
+  "C3"
 ];
 // ============================================
 // INITIALIZE AUDIO
