@@ -37,6 +37,9 @@ const expressions = [
   "mouthFrownLeft",
   "cheekPuff"
 ];
+const visibleExpressions = expressions.filter(name =>
+  !["mouthFrownLeft", "cheekPuff"].includes(name)
+);
 const labelsDE = {
   jawOpen: "Kieferöffnung",
   mouthSmileLeft: "Lächeln links",
@@ -57,7 +60,7 @@ const valuesContainer =
 const statesContainer =
   document.getElementById("expression-states");
 
-expressions.forEach(name => {
+visibleExpressions.forEach(name => {
 
   valuesContainer.insertAdjacentHTML("beforeend", `
     <div class="expression-row">
@@ -82,7 +85,7 @@ function updateExpressionPanel(categories) {
     scores[category.categoryName] = category.score;
   });
 
-  expressions.forEach(name => {
+  visibleExpressions.forEach(name => {
 
     const value = scores[name] ?? 0;
 
