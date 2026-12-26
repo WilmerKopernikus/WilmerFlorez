@@ -21,8 +21,6 @@ let arpFaceDetected = false;
 let arpEyesClosed = false;
 let arpLastDetection = 0;
 
-let arpDistortion;
-
 // Escala pentatónica menor de Do
 
 const arpNotes = [
@@ -65,25 +63,19 @@ async function initializeArpeggiator() {
       wet: 0.20
     }).connect(arpReverb);
 
-    // Distorsión
-    arpDistortion = new Tone.Distortion({
-      distortion: 0.8,
-      wet: 0
-    }).connect(arpDelay);
-
     // Filtro de frecuencias
     arpFilter = new Tone.Filter({
       type: "lowpass",
       frequency: 800,
       rolloff: -24,
-      Q: 10
-    }).connect(arpDistortion);
+      Q: 2
+    }).connect(arpDelay);
 
     // Sintetizador
     arpSynth = new Tone.Synth({
 
       oscillator: {
-        type: "sawtooth"
+        type: "triangle"
       },
 
       envelope: {
@@ -146,7 +138,7 @@ function createArpeggiator() {
     // Reproducir nota
     arpSynth.triggerAttackRelease(
       note,
-      "32n",
+      "16n",
       time,
       0.7
     );
@@ -163,7 +155,7 @@ function createArpeggiator() {
       arpStep = arpNotes.length - 1;
     }
 
-  }, "16n");
+  }, "8n");
 
   arpLoop.start(0);
 }
@@ -209,30 +201,36 @@ function updateFaceArpeggiator(scores) {
   // MOUTH → BPM
   // ==========================================
 
-  const bpm = 40 + Math.pow(mouth, 2) * 460;
+  const bpm = 70 + mouth * 150;
 
-  Tone.Transport.bpm.rampTo(bpm, 0.08);
+  Tone.Transport.bpm.rampTo(bpm, 0.3);
 
 
   // ==========================================
   // SMILE → FILTER
   // ==========================================
 
-  const cutoff = 80 * Math.pow(200, smile);
+  const cutoff = 300 + smile * 5700;
 
-  arpFilter.frequency.rampTo(cutoff, 0.05);
+  arpFilter.frequency.rampTo(cutoff, 0.2);
 
 
   // ==========================================
   // EYEBROWS → OCTAVE
   // ==========================================
 
-  if (eyebrow < 0.15) {
+  if (eyebrow < 0.25) {
+
     arpOctave = 0;
-  } else if (eyebrow < 0.35) {
+
+  } else if (eyebrow < 0.60) {
+
     arpOctave = 1;
+
   } else {
+
     arpOctave = 2;
+
   }
 
 
@@ -266,23 +264,9 @@ function updateFaceArpeggiator(scores) {
   // CHEEKS → DELAY
   // ==========================================
 
-  arpDelay.wet.rampTo(cheek * 0.9, 0.1);
+  const echo = 0.10 + cheek * 0.50;
 
-  arpDelay.feedback.rampTo(
-    0.1 + cheek * 0.85,
-    0.1
-  );
-
-  // ==========================================
-  // FROWN → DISTORTION
-  // ==========================================
-
-  const frown = scores.mouthFrownLeft ?? 0;
-
-  arpDistortion.wet.rampTo(
-    Math.min(1, frown * 3),
-    0.05
-  );
+  arpDelay.wet.rampTo(echo, 0.3);
 
 }
 // ============================================
