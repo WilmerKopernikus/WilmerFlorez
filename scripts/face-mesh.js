@@ -107,6 +107,8 @@ function draw() {
     randomMode     = (currentColor === null);
     randomFillMode = (currentColor === 'randomFill');
 
+    drawCoordinateBackground(face);
+
     let minX = Infinity, maxX = -Infinity;
     let minY = Infinity, maxY = -Infinity;
 
@@ -166,4 +168,48 @@ function draw() {
     endShape();
     pop();
   }
+}
+
+function drawCoordinateBackground(face) {
+
+  push();
+
+  textFont("monospace");
+  textSize(10);
+  textAlign(LEFT, TOP);
+  noStroke();
+
+  fill(255, 180);
+
+  const columnWidth = 250;
+  const rowHeight = 16;
+
+  const columns = Math.max(
+    1, Math.floor(width / columnWidth)
+  );
+
+  const rows = Math.max(
+    1, Math.floor(height / rowHeight)
+  );
+
+  const totalCells = columns * rows;
+
+  for (let i = 0; i < totalCells; i++) {
+
+    const index = i % face.keypoints.length;
+    const kp = face.keypoints[index];
+
+    const x = (i % columns) * columnWidth + 8;
+    const y = Math.floor(i / columns) * rowHeight + 8;
+
+    const data =
+      `${String(index).padStart(3, "0")} ` +
+      `X:${kp.x.toFixed(2)} ` +
+      `Y:${kp.y.toFixed(2)} ` +
+      `Z:${(kp.z ?? 0).toFixed(2)}`;
+
+    text(data, x, y);
+  }
+
+  pop();
 }
