@@ -207,7 +207,7 @@ function updateFaceArpeggiator(scores) {
   // MOUTH → BPM
   // ==========================================
 
-  const bpm = 100 + mouth * 200;
+  const bpm = 100 + mouth * 300;
 
   Tone.Transport.bpm.rampTo(bpm, 0.3);
 
@@ -257,13 +257,17 @@ function updateFaceArpeggiator(scores) {
   }
 
 
-  // ==========================================
-  // BOTH EYES CLOSED → PAUSE
-  // ==========================================
+// ==========================================
+// BOTH EYES CLOSED → LOWER OCTAVE
+// ==========================================
 
-  arpEyesClosed =
-    leftEye > 0.65 &&
-    rightEye > 0.65;
+    arpEyesClosed =
+      leftEye > 0.65 &&
+      rightEye > 0.65;
+
+    if (arpEyesClosed) {
+      arpOctave -= 2;
+    }
 
 
   // ==========================================
