@@ -55,8 +55,6 @@ function updateColorWithMouth(face) {
   if (mouthIsOpen && !mouthWasOpen) {
     currentColor = colors[currentColorIndex];
 
-    window.changeArpScale?.(currentColorIndex);
-
     currentColorIndex++;
     if (currentColorIndex >= colors.length) {
       currentColorIndex = 0;

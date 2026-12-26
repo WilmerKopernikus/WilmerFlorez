@@ -23,37 +23,14 @@ let arpLastDetection = 0;
 
 // Escala pentatónica menor de Do
 
-const arpScales = [
-  // 0 - Red: Phrygian
-  ["C3", "Db3", "Eb3", "F3", "G3", "Ab3", "Bb3"],
-
-  // 1 - Green: Dorian
-  ["C3", "D3", "Eb3", "F3", "G3", "A3", "Bb3"],
-
-  // 2 - Blue: Natural Minor
-  ["C3", "D3", "Eb3", "F3", "G3", "Ab3", "Bb3"],
-
-  // 3 - Yellow: Major
-  ["C3", "D3", "E3", "F3", "G3", "A3", "B3"],
-
-  // 4 - Cyan: Lydian
-  ["C3", "D3", "E3", "F#3", "G3", "A3", "B3"],
-
-  // 5 - White: Major Pentatonic
-  ["C3", "D3", "E3", "G3", "A3"],
-
-  // 6 - Random: Chromatic
-  ["C3", "C#3", "D3", "D#3", "E3", "F3",
-   "F#3", "G3", "G#3", "A3", "A#3", "B3"],
-
-  // 7 - Random Fill: Whole Tone
-  ["C3", "D3", "E3", "F#3", "G#3", "A#3"],
-
-  // 8 - Black: Locrian
-  ["C3", "Db3", "Eb3", "F3", "Gb3", "Ab3", "Bb3"]
+const arpNotes = [
+  "C3",
+  "Eb3",
+  "F3",
+  "G3",
+  "Bb3",
+  "C4"
 ];
-
-let arpNotes = arpScales[8];
 // ============================================
 // INITIALIZE AUDIO
 // ============================================
@@ -332,15 +309,3 @@ window.addEventListener("keydown", event => {
   }
 
 }, { capture: true });
-
-function changeArpScale(index) {
-
-  if (!arpScales[index]) return;
-
-  arpNotes = arpScales[index];
-
-  arpStep = 0;
-
-  console.log("Musical scale:", arpNotes);
-
-}
