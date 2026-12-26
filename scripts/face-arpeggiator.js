@@ -28,6 +28,8 @@ const arpNotes = [
   "C3",
   "F3",
   "F3",
+  "F#3",
+  "F#3",
   "Eb3",
   "Eb3",
   "Bb3",
