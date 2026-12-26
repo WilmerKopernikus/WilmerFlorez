@@ -51,15 +51,21 @@ function updateColorWithMouth(face) {
   let mouthOpenDist = abs(kp[13].y - kp[14].y);
   let mouthIsOpen = mouthOpenDist > mouthThreshold;
 
-  // Change color only at the moment the mouth opens
-  if (mouthIsOpen && !mouthWasOpen) {
-    currentColor = colors[currentColorIndex];
+// Change color only at the moment the mouth opens
+if (mouthIsOpen && !mouthWasOpen) {
+  currentColor = colors[currentColorIndex];
 
-    currentColorIndex++;
-    if (currentColorIndex >= colors.length) {
-      currentColorIndex = 0;
-    }
+  // Activate random chromatic music
+  window.setArpRandomMode?.(
+    currentColor === null ||
+    currentColor === 'randomFill'
+  );
+
+  currentColorIndex++;
+  if (currentColorIndex >= colors.length) {
+    currentColorIndex = 0;
   }
+}
 
   mouthWasOpen = mouthIsOpen;
 }

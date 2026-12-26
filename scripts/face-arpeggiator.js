@@ -45,6 +45,23 @@ const arpNotes = [
   "G3",
   "C3"
 ];
+
+const arpChromaticNotes = [
+  "C3", "C#3", "D3", "Eb3",
+  "E3", "F3", "F#3", "G3",
+  "Ab3", "A3", "Bb3", "B3",
+  "C4", "C#4", "D4", "Eb4",
+  "E4", "F4", "F#4", "G4",
+  "Ab4", "A4", "Bb4", "B4"
+];
+
+let arpRandomMode = false;
+
+window.setArpRandomMode = function (enabled) {
+
+  arpRandomMode = enabled;
+
+};
 // ============================================
 // INITIALIZE AUDIO
 // ============================================
@@ -145,7 +162,12 @@ function createArpeggiator() {
     if (arpMuted) return;
 
     // Obtener nota actual
-    const baseNote = arpNotes[arpStep];
+
+    const baseNote = arpRandomMode
+      ? arpChromaticNotes[
+          Math.floor(Math.random() * arpChromaticNotes.length)
+        ]
+      : arpNotes[arpStep];
 
     // Transportar la nota según las cejas
     const note = Tone.Frequency(baseNote)
